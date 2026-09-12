@@ -69,12 +69,16 @@
         </div>
       </div>
     </div>
+    <div v-if="store.history.length" class="px-4 pb-4">
+      <TrendPanel />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, watch, onMounted, defineComponent, h } from 'vue'
 import { useSQLStore, SQL_TEMPLATES, SCHEMA_TABLES } from './store/sql'
+import TrendPanel from './components/TrendPanel.vue'
 
 const store = useSQLStore()
 const erCanvasRef = ref<HTMLCanvasElement | null>(null)
